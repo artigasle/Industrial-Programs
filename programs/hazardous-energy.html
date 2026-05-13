@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hazardous Energy Control — Builder</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">SPB</div>
+        <div>
+          <h1>Safety Program Builder</h1>
+          <p class="tagline">Hazardous Energy Control · 29 CFR 1910.147</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="../index.html">Programs</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="builder-shell">
+      <aside class="wizard" id="wizard"></aside>
+      <section class="preview" id="preview"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Safety Program Builder · Templates are starting points, not legal advice.</p></div>
+  </footer>
+
+  <script type="module">
+    import { WizardEngine } from "../js/wizard.js";
+    import { schema, renderPreview, buildDocx, downloadFilename } from "../js/programs/hazardous-energy.js";
+
+    const engine = new WizardEngine({
+      schema,
+      mountSelector: "#wizard",
+      previewSelector: "#preview",
+      storageKey: "spb_hazardous_energy_v1",
+      renderPreview,
+      buildDocx,
+      downloadFilename,
+    });
+    engine.render();
+  </script>
+</body>
+</html>

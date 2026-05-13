@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Safety Program Builder</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">SPB</div>
+        <div>
+          <h1>Safety Program Builder</h1>
+          <p class="tagline">29 CFR &middot; DAFMAN/AFI compliant program generator</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="index.html">Programs</a>
+        <a href="about.html" class="active">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="about-content">
+      <h2>About this tool</h2>
+      <p>
+        Safety Program Builder is a wizard-driven generator that produces written
+        safety programs aligned to Federal OSHA <strong>29 CFR</strong> and the
+        Department of the Air Force <strong>DAFMAN 91-203</strong> publication.
+        It currently produces four program templates: Confined Space, Master Entry
+        Plan (per-space), Hazardous Energy Control with equipment-specific
+        procedures, and Fall Protection.
+      </p>
+
+      <h3>How it works</h3>
+      <p>
+        Each program presents a series of steps. Field defaults supply standard
+        regulatory language; you edit only what differs for your operation.
+        A live HTML preview renders alongside the form. When you are satisfied,
+        download a Microsoft Word <code>.docx</code> file or print to PDF.
+      </p>
+      <p>
+        Everything runs in your browser. No data leaves your device. Form state
+        is saved automatically to <code>localStorage</code>, so closing and
+        reopening the page restores your work. Use the <strong>Reset</strong>
+        button on any builder to clear stored data for that program.
+      </p>
+
+      <h3>Regulatory framework</h3>
+      <p>
+        Programs default to dual-citation against Federal OSHA and DAFMAN 91-203.
+        Each Confined Space, Hazardous Energy Control, and Fall Protection
+        builder includes a <em>framework</em> selector if you want to anchor a
+        program to OSHA only, DAFMAN only, or both. Cited paragraphs appear in
+        the generated document under each section heading.
+      </p>
+      <p>
+        <strong>Disclaimer:</strong> These templates are starting points. They are
+        not legal advice. Regulations are revised; verify all paragraph citations
+        against the current published version (<code>ecfr.gov</code> for 29 CFR,
+        <code>e-publishing.af.mil</code> for DAFMAN/AFI) before issuing a program.
+        Site-specific hazards, equipment, and personnel must be assessed by a
+        qualified person.
+      </p>
+
+      <h3>Hosting</h3>
+      <p>
+        This is a pure static site. Everything &mdash; including the
+        <code>.docx</code> generation &mdash; runs client-side via a CDN-hosted
+        ES module. It can be hosted from GitHub Pages, any static-file CDN, or
+        served directly off a local filesystem. The only external dependency is
+        the <code>docx</code> JavaScript library, loaded once from
+        <code>jsdelivr</code>.
+      </p>
+
+      <h3>Source &amp; feedback</h3>
+      <p>
+        See the repository <code>README.md</code> for deployment, file layout,
+        and instructions for adding new programs.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Safety Program Builder &middot; Templates are starting points, not legal advice.</p></div>
+  </footer>
+</body>
+</html>
